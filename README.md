@@ -36,8 +36,9 @@ Home reads one token from `GH_TOKEN`, else `GITHUB_TOKEN`, the variables the `gh
 
 ## Checks
 
-The Python package follows the Python profile of [Standards](https://github.com/JimLundin/standards). From a Standards checkout, run:
+Run checks from the Home checkout. Set `STANDARDS` to a separate checkout at the revision pinned by the [Check workflow](.github/workflows/check.yml):
 
 ```sh
-python/check.sh commit /path/to/home
+uv sync --frozen
+uv run --frozen -q --all-packages --project "$STANDARDS/checks" python -I -m checks run
 ```
