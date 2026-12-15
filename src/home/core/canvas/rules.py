@@ -60,4 +60,5 @@ def line(text: str) -> str:
 
 
 def quoted(label: str) -> str:
-    return f'"{line(label).replace('"', "#quot;")}"'
+    escaped = line(label).replace('"', "#quot;")
+    return f'"{escaped}"'
